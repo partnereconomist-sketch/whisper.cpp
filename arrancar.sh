@@ -113,7 +113,7 @@ fi
 # script sino de quien lo invoca: con MSYS_NO_PATHCONV=1 o MSYS2_ARG_CONV_EXCL=*
 # en el entorno (las terminales de Claude Code las ponen) no traduce nada.
 # Comprobado el 2026-10-11 en el borde y el grafo, que tienen esta misma forma:
-# `bash arrancar.sh` moría con «can't open file 'C:\\c\\Users\\…'». Así que se
+# `bash arrancar.sh` moría con "can't open file 'C:\\c\\Users\\…'". Así que se
 # traduce ACÁ y el arranque deja de depender del shell que lo llama.
 #
 # `cygpath -m` y no `-w`: da `C:/Users/…`, la misma forma que deriva el respaldo
@@ -143,12 +143,12 @@ ruta_para_py() {
 # misma profundidad: `<REPOS>/whisper.cpp` y `<REPOS>/Whispers/whisper.cpp`.
 if [ -z "${LADUM_WORK_DIR:-}" ]; then
   # UN `work/` SIN `_auth/` NO SE ACEPTA. Hasta el 2026-08-28 se tomaba igual
-  # «como último recurso», en silencio, y eso no es un volumen de repuesto: es
+  # "como último recurso", en silencio, y eso no es un volumen de repuesto: es
   # OTRO volumen. Dos consecuencias, y la segunda es la cara:
   #
   #   1. este programa escribe sus salidas ahí y el asignador las busca en el
   #      volumen de verdad — el lote falla tres capas abajo con un archivo que
-  #      «no está», que es el síntoma que el mensaje de acá abajo ya describía;
+  #      "no está", que es el síntoma que el mensaje de acá abajo ya describía;
   #   2. `LADUM_AUTH_FILE` apunta a un registro que no existe, así que
   #      `auth.requerida()` da false y este programa ACEPTA TRABAJO SIN
   #      CREDENCIAL. Es el fallo abierto de D-149 entrando por la puerta del
@@ -195,7 +195,7 @@ FIN
 fi
 
 # Las tres llegan al Python por el entorno, así que se traducen igual que el
-# argumento (D-178). Con una ruta que el Python no ve, el registro «no existe»,
+# argumento (D-178). Con una ruta que el Python no ve, el registro "no existe",
 # `auth.requerida()` da false y este programa acepta trabajo sin credencial.
 export LADUM_WORK_DIR="$(ruta_para_py "$LADUM_WORK_DIR")"
 export WHISPER_WORK_DIR="$LADUM_WORK_DIR"

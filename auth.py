@@ -79,7 +79,7 @@ def _hash(clave: str) -> str:
 class RegistroIlegible(Exception):
     """El registro EXISTE y no se pudo leer. No es lo mismo que estar vacío.
 
-    Confundir las dos cosas es un fallo abierto: «no hay clientes» apaga la
+    Confundir las dos cosas es un fallo abierto: "no hay clientes" apaga la
     autenticación a propósito, y `_cargar` se tragaba un JSON corrupto o un
     permiso denegado devolviendo lo mismo. Un archivo ilegible apagaba la puerta.
     """
@@ -122,7 +122,7 @@ def requerida(estricto: bool = False) -> bool:
 
     Con `estricto=True` levanta `RegistroIlegible` en vez de contestar False
     cuando el archivo existe y no se puede leer. Lo usa quien mira hacia afuera:
-    ahí «no pude leer el registro» no puede significar «no hace falta autenticar».
+    ahí "no pude leer el registro" no puede significar "no hace falta autenticar".
     """
     return bool(_cargar(estricto))
 
@@ -175,7 +175,7 @@ def verificar(cabecera: str | None, op: str | None = None):
     sirve': son dos errores distintos para quien llama, y confundirlos manda a
     revisar el lugar equivocado."""
     # UN REGISTRO ILEGIBLE CIERRA, NO ABRE. Antes `_cargar` devolvía `{}` ante un
-    # JSON corrupto o un permiso denegado, y ese `{}` significaba «auth apagada»:
+    # JSON corrupto o un permiso denegado, y ese `{}` significaba "auth apagada":
     # el archivo que guarda las credenciales, al romperse, quitaba la exigencia
     # de credenciales. Un archivo que no existe sigue siendo auth apagada -- eso
     # es una máquina sin nadie dado de alta, no una falla.

@@ -282,7 +282,7 @@ def dispositivo() -> dict:
     """En que dispositivo puede correr la transcripcion, leido del BUILD.
 
     POR QUE SE PUBLICA (bloque transversal del PLAN). El dia que haya una GPU la
-    pregunta «¿la esta usando?» tiene que contestarse mirando, no midiendo a
+    pregunta "¿la esta usando?" tiene que contestarse mirando, no midiendo a
     ciegas — y este proyecto ya supuso tres veces en que corria algo y se
     equivoco las tres (D-024).
 
@@ -1369,7 +1369,7 @@ class ThreadingHTTPServer(ThreadingMixIn, HTTPServer):
     """El servidor, con el `SO_REUSEADDR` de Windows apagado (D-148).
 
     EN WINDOWS `SO_REUSEADDR` NO SIGNIFICA LO QUE PARECE, y `HTTPServer` lo
-    prende siempre. En Linux quiere decir «reinicia sin esperar el TIME_WAIT».
+    prende siempre. En Linux quiere decir "reinicia sin esperar el TIME_WAIT".
     En Windows quiere decir que un SEGUNDO proceso puede atarse al MISMO puerto
     y quedarse con las conexiones nuevas.
 
